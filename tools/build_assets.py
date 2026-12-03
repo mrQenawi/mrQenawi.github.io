@@ -142,11 +142,13 @@ def natural(p):
 
 
 def media_in(folder, dest_dir, skip=()):
+    texts, _ = folder_texts(folder)
     items = []
     for p in sorted(folder.iterdir(), key=natural):
         if p.is_dir() or p.name in skip or " copy." in p.name:
             continue
         ext = p.suffix.lower()
+        n_before = len(items)
         try:
             if ext in IMG_EXT:
                 items.append(image_item(p, dest_dir))
@@ -163,6 +165,9 @@ def media_in(folder, dest_dir, skip=()):
                               "thumb": pages[0], "w": w, "h": h})
             else:
                 continue
+            text = texts.get(strip_num(p.stem).lower())
+            if text and len(items) > n_before:
+                items[-1]["text"] = text
             print("  ok ", p.name)
         except Exception as e:  # keep going, report at the end
             print("  !! ", p.name, e)
@@ -176,6 +181,25 @@ def strip_num(name):
     return NUM.sub("", name)
 
 
+def folder_texts(folder):
+    """Text files in a folder.
+    - "<same name as a piece>.txt" (ordering number optional) is shown above that
+      piece in the viewer.
+    - any other .txt is the folder's caption, shown above its thumbnails.
+    Returns ({piece name: text}, caption)."""
+    pieces = {strip_num(p.stem).lower() for p in folder.iterdir()
+              if p.is_file() and p.suffix.lower() != ".txt"}
+    texts, notes = {}, []
+    for t in sorted(folder.glob("*.txt"), key=natural):
+        body = t.read_text(encoding="utf-8-sig").strip()
+        key = strip_num(t.stem).lower()
+        if key in pieces:
+            texts[key] = body
+        elif body:
+            notes.append(body)
+    return texts, "\n\n".join(notes)
+
+
 def section(id_, label, groups):
     return {"id": id_, "label": label, "groups": groups}
 
@@ -186,6 +210,7 @@ def group(label, items):
 
 def books_in(folder, dest_dir):
     """Calendars: every PDF becomes a flip-through book."""
+    texts, _ = folder_texts(folder)
     items = []
     for p in sorted(folder.glob("*.pdf"), key=natural):
         d = dest_dir / slug(strip_num(p.stem))
@@ -196,6 +221,8 @@ def books_in(folder, dest_dir):
                 save_webp(im, thumb, 480)
         items.append({"type": "book", "title": nice_title(p.stem), "pages": pages,
                       "thumb": rel(thumb), "w": w, "h": h})
+        if texts.get(strip_num(p.stem).lower()):
+            items[-1]["text"] = texts[strip_num(p.stem).lower()]
         print("  ok ", p.name, len(pages), "pages")
     return items
 
@@ -205,8 +232,7 @@ def groups_in(folder, dest_dir, label, books=False):
     adds its own group after it, in numbered order."""
     out = []
     items = books_in(folder, dest_dir) if books else media_in(folder, dest_dir)
-    note = "\n\n".join(t.read_text(encoding="utf-8-sig").strip()
-                          for t in sorted(folder.glob("*.txt"), key=natural))
+    _, note = folder_texts(folder)
     if items:
         g = group(label, items)
         if note:

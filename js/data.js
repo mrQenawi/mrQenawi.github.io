@@ -13,7 +13,8 @@ window.PORTFOLIO = [
       "src": "assets/branding-art-direction/cjc/cjc-website-screen-record.mp4",
       "thumb": "assets/branding-art-direction/cjc/cjc-website-screen-record.t.webp",
       "w": 2520,
-      "h": 1080
+      "h": 1080,
+      "text": "optimized user experience by prioritizing tonight's event across all our venues on CJC's home page, along with a long overdue complete redesign for the website"
      },
      {
       "type": "image",
@@ -21,7 +22,8 @@ window.PORTFOLIO = [
       "src": "assets/branding-art-direction/cjc/cjc-website-home-page.webp",
       "thumb": "assets/branding-art-direction/cjc/cjc-website-home-page.t.webp",
       "w": 1735,
-      "h": 904
+      "h": 904,
+      "text": "optimized user experience by prioritizing tonight's event across all our venues on CJC's home page, along with a long overdue complete redesign for the website"
      },
      {
       "type": "image",
@@ -29,7 +31,8 @@ window.PORTFOLIO = [
       "src": "assets/branding-art-direction/cjc/cjc-website-calendar-02.webp",
       "thumb": "assets/branding-art-direction/cjc/cjc-website-calendar-02.t.webp",
       "w": 849,
-      "h": 963
+      "h": 963,
+      "text": "leading a small army of designers trying to maintain a somewhat cohesive feel across three (sometimes four) venues and an ever-expanding number of genres performed by the totality of Cairo's underground scene"
      },
      {
       "type": "image",
@@ -37,7 +40,8 @@ window.PORTFOLIO = [
       "src": "assets/branding-art-direction/cjc/cjc-website-calendar-01.webp",
       "thumb": "assets/branding-art-direction/cjc/cjc-website-calendar-01.t.webp",
       "w": 846,
-      "h": 967
+      "h": 967,
+      "text": "leading a small army of designers trying to maintain a somewhat cohesive feel across three (sometimes four) venues and an ever-expanding number of genres performed by the totality of Cairo's underground scene"
      },
      {
       "type": "image",

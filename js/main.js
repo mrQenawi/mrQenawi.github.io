@@ -17,7 +17,7 @@
     return el;
   };
 
-  const nav = $("#nav"), frame = $("#frame"), caption = $("#caption"), count = $("#count");
+  const nav = $("#nav"), frame = $("#frame"), caption = $("#caption"), count = $("#count"), blurb = $("#blurb");
   const prevBtn = $("#prev"), nextBtn = $("#next"), playBtn = $("#play");
 
   const state = { sec: null, gi: 0, i: 0, win: null, book: null };
@@ -153,6 +153,8 @@
     frame.replaceChildren();
     playBtn.hidden = true;
     caption.textContent = it.title || "";
+    blurb.textContent = it.text || "";
+    blurb.hidden = !it.text;
 
     if (it.type === "image") {
       frame.append(h("img", { src: it.src, alt: it.title, class: state.sec.id === "logos" ? "logo-img" : null }));
