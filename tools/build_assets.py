@@ -270,6 +270,20 @@ def main():
 
     write_data(data)
     prune(data)
+    stamp_versions()
+
+
+def stamp_versions():
+    """Add ?v=<content hash> to the page's CSS/JS links, so browsers fetch the
+    new files after every change instead of showing a saved old copy."""
+    import hashlib
+    page = ROOT / "index.html"
+    html = page.read_text(encoding="utf-8")
+    for f in ("css/style.css", "js/data.js", "js/main.js"):
+        v = hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8]
+        html = re.sub(re.escape(f) + r'(\?v=\w+)?"', f'{f}?v={v}"', html)
+    page.write_text(html, encoding="utf-8")
+    print("stamped versions in index.html")
 
 
 def add_music(data):
