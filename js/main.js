@@ -177,7 +177,14 @@
 
     if (state.win) state.win.querySelectorAll(".thumb").forEach((t, n) => {
       t.classList.toggle("is-on", n === state.i);
-      if (n === state.i) t.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (n === state.i) {
+        // scroll only the thumbnail grid, never the page (on phones the page
+        // would jump up to the thumbnails)
+        const box = t.parentElement, top = t.offsetTop - box.offsetTop;
+        if (top < box.scrollTop) box.scrollTo({ top, behavior: "smooth" });
+        else if (top + t.offsetHeight > box.scrollTop + box.clientHeight)
+          box.scrollTo({ top: top + t.offsetHeight - box.clientHeight, behavior: "smooth" });
+      }
     });
     updateArrows();
     history.replaceState(null, "", `#${state.sec.id}/${state.gi}/${state.i}`);
